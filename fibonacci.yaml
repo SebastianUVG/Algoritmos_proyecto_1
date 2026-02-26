@@ -1,0 +1,170 @@
+# Máquina de Turing para calcular Fibonacci en unario
+
+q_states:
+  q_list:
+    - q_init
+    - q_add_first_hash
+    - q_add_second_hash
+    - q_add_f1
+    - q_return_start
+    - q_main
+    - q_check_one
+    - q_restore_single
+    - q_restore_multi
+    - q_decrement
+    - q_accept
+  initial: q_init
+  final: q_accept
+
+alphabet:
+  - "1"
+
+tape_alphabet:
+  - "1"
+  - "X"
+  - "#"
+  - null
+
+delta:
+
+  # === FASE 1: Ir al final de la entrada ===
+  - params:
+      initial_state: q_init
+      tape_input: "1"
+      mem_cache_value: null
+    output:
+      final_state: q_init
+      tape_output: "1"
+      mem_cache_value: null
+      tape_displacement: R
+
+  - params:
+      initial_state: q_init
+      tape_input: null
+      mem_cache_value: null
+    output:
+      final_state: q_add_first_hash
+      tape_output: "#"
+      mem_cache_value: null
+      tape_displacement: R
+
+  # === Agregar F(0)=1 ===
+  - params:
+      initial_state: q_add_first_hash
+      tape_input: null
+      mem_cache_value: null
+    output:
+      final_state: q_add_second_hash
+      tape_output: "1"
+      mem_cache_value: null
+      tape_displacement: R
+
+  # === Agregar segundo # ===
+  - params:
+      initial_state: q_add_second_hash
+      tape_input: null
+      mem_cache_value: null
+    output:
+      final_state: q_add_f1
+      tape_output: "#"
+      mem_cache_value: null
+      tape_displacement: R
+
+  # === Agregar F(1)=1 ===
+  - params:
+      initial_state: q_add_f1
+      tape_input: null
+      mem_cache_value: null
+    output:
+      final_state: q_return_start
+      tape_output: "1"
+      mem_cache_value: null
+      tape_displacement: L
+
+  # === Volver al inicio ===
+  - params:
+      initial_state: q_return_start
+      tape_input: "1"
+      mem_cache_value: null
+    output:
+      final_state: q_return_start
+      tape_output: "1"
+      mem_cache_value: null
+      tape_displacement: L
+
+  - params:
+      initial_state: q_return_start
+      tape_input: "#"
+      mem_cache_value: null
+    output:
+      final_state: q_return_start
+      tape_output: "#"
+      mem_cache_value: null
+      tape_displacement: L
+
+  - params:
+      initial_state: q_return_start
+      tape_input: null
+      mem_cache_value: null
+    output:
+      final_state: q_main
+      tape_output: null
+      mem_cache_value: null
+      tape_displacement: R
+
+  # === FASE 2: Detectar si contador = 1 ===
+
+  - params:
+      initial_state: q_main
+      tape_input: "1"
+      mem_cache_value: null
+    output:
+      final_state: q_check_one
+      tape_output: "X"
+      mem_cache_value: null
+      tape_displacement: R
+
+  - params:
+      initial_state: q_check_one
+      tape_input: "#"
+      mem_cache_value: null
+    output:
+      final_state: q_restore_single
+      tape_output: "#"
+      mem_cache_value: null
+      tape_displacement: L
+
+  - params:
+      initial_state: q_check_one
+      tape_input: "1"
+      mem_cache_value: null
+    output:
+      final_state: q_restore_multi
+      tape_output: "1"
+      mem_cache_value: null
+      tape_displacement: L
+
+  - params:
+      initial_state: q_restore_single
+      tape_input: "X"
+      mem_cache_value: null
+    output:
+      final_state: q_accept
+      tape_output: "1"
+      mem_cache_value: null
+      tape_displacement: S
+
+  - params:
+      initial_state: q_restore_multi
+      tape_input: "X"
+      mem_cache_value: null
+    output:
+      final_state: q_decrement
+      tape_output: "1"
+      mem_cache_value: null
+      tape_displacement: R
+
+simulation_strings:
+  - "1"
+  - "11"
+  - "111"
