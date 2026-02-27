@@ -88,4 +88,4 @@ def generate_machine(max_n=10):
         json.dump(machine, f, indent=4)
 
 
-generate_machine(20)
+generate_machine(10)
